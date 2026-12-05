@@ -59,7 +59,10 @@ def portrait(turns):
             row = k * j + r
             x, y = polar(row, j, step)
             length = SCALE * np.hypot(k, step * row) * (last - first) / steps
-            weight = 2.8 if r == 0 else 0.16 + 0.96 * (1 - r / 25) ** 1.7
+            # Space the accented strands so the ribbon texture survives page-size display.
+            weight = (2.2 if r % 6 == 0 else 0.72) * (1 - r / 36)
+            if r == 0:
+                weight = 3.8
             sheen = 0.70 + 0.30 * np.cos(step * j - k * 0.7)
             expose(light, x, y, (length * weight * sheen)[:, None] * pigment)
 
@@ -69,8 +72,7 @@ def portrait(turns):
     points = np.asarray(points.filter(ImageFilter.MaxFilter(5))) / 255
     neon = Image.fromarray(np.uint8(255 * exposure))
     near = np.asarray(neon.filter(ImageFilter.GaussianBlur(2.5))) / 255
-    far = np.asarray(neon.filter(ImageFilter.GaussianBlur(13))) / 255
-    chroma = exposure + 0.52 * points + 1.4 * near + 1.2 * far
+    chroma = 1.8 * exposure + 0.85 * points + 1.15 * near
     background = np.array([7, 12, 28]) / 255
     rgb = background + (1 - background) * (1 - np.exp(-1.38 * chroma))
     return Image.fromarray(np.uint8(255 * rgb))
@@ -78,11 +80,11 @@ def portrait(turns):
 
 if __name__ == "__main__":
     output = Path(__file__).resolve().parent
-    side = 840
+    side = 1440
     gallery = Image.new("RGB", (3 * side, side))
     for panel, turns in enumerate((1, 5, 13)):
         art = portrait(turns)
         if turns == 5:
             art.save(output / "remainder-spirals.png", optimize=True)
         gallery.paste(art.resize((side, side), Image.Resampling.LANCZOS), (panel * side, 0))
-    gallery.save(output / "spiral-windings.webp", quality=94, method=6)
+    gallery.save(output / "spiral-windings.webp", lossless=True, method=4)
