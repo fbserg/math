@@ -32,6 +32,19 @@ You can now recover the three solutions counted above without looking at the col
 
 At $N=12$ the nontrivial factors are $2,2,6,12,111600$. A factor $s$ allows $\gcd(s,q)$ choices modulo $q$, so this larger table has $2\cdot2\cdot6\cdot12\cdot12=3456$ solutions modulo 12.
 
+## Where the jumps happen
+
+The top line marks the labels Serg’s rule replaces by 1. The staircase counts ways to give each column a weight of 0, 1, or 2 so that their weighted sum is zero in every row modulo 3.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="figures/number-lines-mobile.png">
+  <img src="figures/number-lines.png" alt="On the upper number line the Smith rule replaces 3, 4, 5, 7, 11, 13 and 17 by 1. Below, the number of column combinations giving zero modulo 3 is 1 at N=3, then jumps to 3, 9, 27, 81 and 243 at N=6, 9, 12, 15 and 18.">
+</picture>
+
+Look at **17** on both plots. Serg’s rule replaces it by 1 because it is an odd prime. The lower plot stays flat because column 17 adds no new way for the columns to cancel modulo 3.
+
+At **18** the reverse happens. The Smith rule keeps 18. Column 18 agrees with columns 3, 6, 9, 12 and 15 modulo 3. Choose a weight of 0, 1 or 2 at each of those five earlier multiples. Exactly one weight at column 18 makes the six weights add to zero modulo 3. All other weights must be zero by the modular theorem. That gives $3^5=243$ combinations, up from 81 at $N=17$.
+
 ## Proofs and verification
 
 | Result | Verification |

@@ -2,7 +2,7 @@
 # requires-python = ">=3.11,<3.14"
 # dependencies = ["matplotlib==3.10.7", "python-flint==0.9.0"]
 # ///
-"""Run 'uv run figures/draw.py' to render the N=6 example for print and mobile."""
+"""Run 'uv run figures/draw.py' to render the figures for print and mobile."""
 
 from math import prod
 from pathlib import Path
@@ -11,7 +11,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
-from flint import fmpz, fmpz_mat
+from flint import fmpz, fmpz_mat, nmod_mat
 
 OUT = Path(__file__).resolve().parent
 LABELS = range(2, 7)
@@ -80,8 +80,12 @@ def smith_factors(matrix):
     return [abs(int(smith[i, i])) for i in range(len(LABELS))]
 
 
+def replace_label(j):
+    return j == 4 or (j > 2 and fmpz(j).is_prime())
+
+
 def factor_steps():
-    diagonal = [1 if j == 4 or (j > 2 and fmpz(j).is_prime()) else j for j in LABELS]
+    diagonal = [1 if replace_label(j) else j for j in LABELS]
     modified = fmpz_mat([[x if i == j else 0 for j in LABELS] for i, x in zip(LABELS, diagonal)])
     factors = smith_factors(modified)
     matrix = fmpz_mat(TABLE)
@@ -112,8 +116,61 @@ def draw_factors(rows, mobile=False):
     plt.close(fig)
 
 
+def mod_three_counts():
+    counts = {}
+    for n in range(3, 19):
+        labels = range(2, n + 1)
+        matrix = nmod_mat([[i % j for j in labels] for i in labels], 3)
+        dimension = len(labels) - matrix.rank()
+        assert dimension == n // 3 - 1
+        counts[n] = 3 ** dimension
+    return counts
+
+
+def number_lines(counts, mobile=False):
+    width = 392 if mobile else 780
+    fig, ax = panel(width, 395)
+    left, right = (48, width - 22) if mobile else (66, width - 44)
+    labels = range(2, 19)
+    x = {n: left + (right - left) * (n - 2) / 16 for n in labels}
+    heading = 18 if mobile else 22
+    tick = 10 if mobile else 13
+    label(ax, 20, 29, "Which labels become 1?", heading, align="left", serif=True)
+    ax.plot([left, right], [90, 90], color=MUTED, lw=1)
+    for n in labels:
+        replaced = replace_label(n)
+        color = ORANGE if n == 4 else TEAL if replaced else MUTED
+        marker = "D" if n == 4 else "o" if replaced else "|"
+        ax.plot(x[n], 90, marker=marker, color=color, ms=8)
+        label(ax, x[n], 114, n, tick, color=color, bold=replaced)
+    for pos, marker, color, name in [(20, "o", TEAL, "Odd prime"), (129, "D", ORANGE, "4"),
+                                      (184, "|", MUTED, "Keep label")]:
+        ax.plot(pos + 5, 60, marker=marker, color=color, ms=7)
+        label(ax, pos + 18, 60, name, 12, color, "left")
+
+    label(ax, 20, 159, "Ways to get a zero column", heading, align="left", serif=True)
+    label(ax, 20, 188, "Modulo 3, each step triples the count.", 13, MUTED, "left")
+    heights = {3 ** k: 335 - 23 * k for k in range(6)}
+    for count, y in heights.items():
+        ax.plot([left, right], [y, y], color="#d6ded7", lw=0.8)
+        label(ax, left - 8, y, count, tick, MUTED, "right")
+    xs = [x[n] for n in counts]
+    ys = [heights[count] for count in counts.values()]
+    ax.step(xs, ys, where="post", color=TEAL, lw=2)
+    ax.plot(xs, ys, linestyle="none", marker="o", ms=3.5, color=TEAL)
+    for n in counts:
+        if n % 3 == 0:
+            ax.plot(x[n], heights[counts[n]], marker="o", ms=7, color=TEAL)
+        label(ax, x[n], 355, n, tick, color=INK if n % 3 == 0 else MUTED, bold=n % 3 == 0)
+    label(ax, (left + right) / 2, 381, "Last column label, N", 13, MUTED)
+    fig.savefig(OUT / ("number-lines-mobile.png" if mobile else "number-lines.png"), dpi=180)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     rows = factor_steps()
+    counts = mod_three_counts()
     for mobile in (False, True):
         columns(mobile)
         draw_factors(rows, mobile)
+        number_lines(counts, mobile)

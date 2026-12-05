@@ -112,17 +112,23 @@ For odd $p\le N$, \eqref{coeff} gives $c_p=1$ and $c_j=0$ if $p^2\mid j$. Thus t
 In either case write $G_p=C\oplus B$, with $C$ the indicated cyclic summand, and write the projected vector as $(u,v)$. Since $u$ generates $C$ and the order of $v$ divides $|C|$, there is a homomorphism $h:C\to B$ with $h(u)=v$. The automorphism $(x,y)\mapsto(x,y-h(x))$ takes $(u,v)$ to $(u,0)$. The quotient thus removes precisely $C$. Combining the primary parts gives the group presented by the modified diagonal in Theorem~\ref{smith}. This determines the first $m-1$ factors of $R_{2,N}$. Their product times the last factor equals $|\det R_{2,N}|$, which is nonzero by Theorem~\ref{detthm}.
 \end{proof}
 
-\newpage
 \section{Column relations modulo a prime}
 If $p\mid j$, column $j$ reduces to the vector $(i\bmod p)_{i\in I}$ modulo $p$. The following theorem identifies when the equalities between these columns account for every relation.
 \begin{theorem}\label{kernel}
 Let $2\le a<N$ and let $p$ be a prime with a multiple in $(a,N]$. Put $P=\{j\in I:p\mid j\}$. Over $\mathbb F_p$, the kernel of $R_{a,N}$ consists exactly of the vectors supported on $P$ whose coordinates sum to zero. Its dimension is $|P|-1$.
 \end{theorem}
+\newpage
 \begin{proof}
 Write $s=\sum_{j\in I}x_j$. By \eqref{factor} the kernel equations are $jx_j=c_js$ in $\mathbb F_p$ for all $j\in I$. Let $t$ be the least multiple of $p$ strictly above $a$, so $t\le N$. We claim $c_t=1\pmod p$. If $p>a$, then $t=p$ and the divisor equation at $p$ gives the claim. If $p\le a$, then $a<t\le a+p\le2a$. A proper divisor of $t$ in $I$ can occur only at $t=2a$, in which case it is $a$ and $p=a$. Its coefficient $c_a=a$ vanishes modulo $p$. Again the divisor equation gives the claim.
 
 The equation at $t$ now forces $s=0$, so $x_j=0$ wherever $p\nmid j$. Every sum-zero vector supported on $P$ satisfies the equations. Its coordinates on all but one label in $P$ can be chosen freely.
 \end{proof}
+\begin{center}
+\includegraphics[width=.96\linewidth]{../figures/number-lines.png}
+\end{center}
+\refstepcounter{figure}\label{lines}
+\noindent\textbf{Figure \thefigure.} Theorem~\ref{smith} replaces $17$ by $1$ and keeps $18$. Modulo $3$, the count stays at $81$ when column $17$ enters. Column $18$ joins the five earlier multiples of $3$, so Theorem~\ref{kernel} gives $3^5=243$ zero combinations.
+
 \paragraph{Verification.} The accompanying \href{https://github.com/fbserg/math}{repository} contains Lean proofs of the determinant and nonvanishing results of Theorem~\ref{detthm}, and the kernel description and count $p^{|P|-1}$ of Theorem~\ref{kernel}. The same sources compile with Lean 4.19.0 and 4.36.0. Nanoda independently checks the exported determinant and modular theorems from 4.36.0. For Theorem~\ref{smith} we give the written proof above. Direct integer Smith reduction with FLINT agrees with its prediction for all $4\le N\le70$. The repository includes the exact check and commands to reproduce it.
 
 \begin{thebibliography}{9}
