@@ -98,7 +98,7 @@ Write $s=\sum_{j\in I}x_j$. By \eqref{factor} the kernel equations are $jx_j=c_j
 
 The equation at $t$ now forces $s=0$, so $x_j=0$ wherever $p\nmid j$. Every sum-zero vector supported on $P$ satisfies the equations. Its coordinates on all but one label in $P$ can be chosen freely.
 \end{proof}
-\paragraph{Verification.} The accompanying \href{https://github.com/fbserg/math}{repository} contains Lean 4.19 proofs of the determinant and nonvanishing results of Theorem~\ref{detthm}, and the kernel description and count $p^{|P|-1}$ of Theorem~\ref{kernel}. For Theorem~\ref{smith} we give the written proof above. Direct integer Smith reduction with FLINT agrees with its prediction for all $4\le N\le70$. The repository includes the exact check and commands to reproduce it.
+\paragraph{Verification.} The accompanying \href{https://github.com/fbserg/math}{repository} contains Lean proofs of the determinant and nonvanishing results of Theorem~\ref{detthm}, and the kernel description and count $p^{|P|-1}$ of Theorem~\ref{kernel}. The same sources compile with Lean 4.19.0 and 4.36.0. Nanoda independently checks the exported determinant and modular theorems from 4.36.0. For Theorem~\ref{smith} we give the written proof above. Direct integer Smith reduction with FLINT agrees with its prediction for all $4\le N\le70$. The repository includes the exact check and commands to reproduce it.
 
 \begin{thebibliography}{9}
 \bibitem{bc} O. Bordellès and B. Cloitre, A matrix inequality for Möbius functions, \emph{J. Inequal. Pure Appl. Math.} \textbf{10} (2009), no.~3, article 62.

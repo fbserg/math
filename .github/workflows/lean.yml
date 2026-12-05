@@ -1,0 +1,24 @@
+name: Lean proofs
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lean ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['4.19.0', '4.36.0']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Elan
+        shell: bash
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check proofs
+        run: scripts/check-lean "${{ matrix.version }}"

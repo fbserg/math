@@ -102,8 +102,8 @@ theorem determinant_coords {a N : ℕ} (ha : 0 < a) :
     have hm' : ((i.val % j.val : ℕ) : ℚ) + j.val * ((i.val / j.val : ℕ) : ℚ) = i.val := by
       exact_mod_cast hm
     simp only [Int.cast_natCast]
-    field_simp
-    linear_combination (j.val : ℚ) * hm'
+    rw [← hm']
+    field_simp [hj] <;> ring
   change (Int.castRingHom ℚ) (remainder a N).det = _
   rw [RingHom.map_det, heq, det_mul, det_mul, hf, one_mul,
       det_one_add_replicateCol_mul_replicateRow, det_diagonal, mul_comm]

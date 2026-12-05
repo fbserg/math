@@ -14,13 +14,16 @@ For example, at $N=12$ the nontrivial factors are $2,2,6,12,111600$. This gives 
 | Prime-modulus column relations and kernel size when a multiple lies in $(a,N]$ | [Lean theorems](RemainderTables/Modular.lean) |
 | Full integer Smith normal form for labels $2,\ldots,N$ | [Written proof](Smith.md) and [direct integer Smith reductions](check_smith.py) for every $4\le N\le70$ |
 
-With [Elan](https://github.com/leanprover/elan) and [uv](https://docs.astral.sh/uv/) installed, run these commands from the repository root. The project pins Lean and mathlib to v4.19.0.
+The same proof sources build with Lean **4.19.0** and **4.36.0**. Each uses its matching mathlib release and a separate Lake build directory. The default toolchain is 4.19.0. With [Elan](https://github.com/leanprover/elan) installed, run:
 
 ```sh
-lake exe cache get
-lake build
-uv run --with python-flint==0.9.0 check_smith.py
+scripts/check-lean            # both versions
+scripts/check-lean 4.36.0     # just the newer version
 ```
+
+The 4.36.0 check also exports the seven public determinant and modular results, with their dependencies, to **Nanoda**, an independent Lean kernel checker. The checker admits only propositional extensionality, classical choice, and quotient soundness. The [version matrix](.github/workflows/lean.yml) runs on pushes and pull requests.
+
+For the separate integer Smith form check, run `uv run --with python-flint==0.9.0 check_smith.py` with [uv](https://docs.astral.sh/uv/) installed.
 
 To rebuild the paper, run `pdflatex remainder-tables.tex` twice in the `paper/` directory.
 

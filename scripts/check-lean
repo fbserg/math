@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+if (( $# == 0 )); then
+  set -- 4.19.0 4.36.0
+fi
+
+# Preload mathlib's compiled dependencies; Lake builds our proofs from source.
+imports=()
+while IFS= read -r module; do
+  imports+=("$module")
+done < <(awk '/^import Mathlib\./ {print $2}' "$root/RemainderTables.lean" "$root"/RemainderTables/*.lean | sort -u)
+
+for version in "$@"; do
+  case "$version" in
+    4.19.0) cd "$root" ;;
+    4.36.0) cd "$root/lean/v4.36.0" ;;
+    *) echo "Supported Lean versions: 4.19.0, 4.36.0" >&2; exit 2 ;;
+  esac
+  export ELAN_TOOLCHAIN
+  ELAN_TOOLCHAIN=$(<lean-toolchain)
+  lake env lean --version
+  lake exe cache get "${imports[@]}"
+  lake build RemainderTables
+
+  if [[ "$version" == 4.36.0 ]]; then
+    lake env leanexport RemainderTables -- \
+      RemainderTables.determinant_formula RemainderTables.determinant_two \
+      RemainderTables.determinant_ne_zero RemainderTables.invertible_over_rat \
+      RemainderTables.prime_not_dvd_det RemainderTables.modular_kernel_iff \
+      RemainderTables.card_modular_kernel | lake env nanoda_bin nanoda.json
+  fi
+done

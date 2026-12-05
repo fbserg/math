@@ -64,7 +64,7 @@ theorem prime_not_dvd_of_determinant_coords {a N p : ℕ} (ha : 2 ≤ a)
     have hterm (i : I) : (P' i : ℚ) * (c i : ℚ) = -((P : ℚ) * ((c i : ℚ) / (i.val : ℚ))) := by
       have hq : (P' i : ℚ) * -(i.val : ℚ) = (P : ℚ) := by exact_mod_cast hprod i
       rw [← hq]
-      field_simp [hden i]; ring
+      field_simp [hden i] <;> ring
     have hs : (z : ℚ) = (P : ℚ) + ∑ i : I, (P' i : ℚ) * (c i : ℚ) := by
       simp_rw [hterm, Finset.sum_neg_distrib, ← Finset.mul_sum]
       rw [hz, show (P : ℚ) = ∏ i : I, -(i.val : ℚ) by simp [P]]
@@ -83,7 +83,7 @@ theorem prime_not_dvd_of_determinant_coords {a N p : ℕ} (ha : 2 ≤ a)
   rw [Finset.sum_eq_single ip] at hzs
   · rw [hcp, Int.cast_one, mul_one, hcast] at hzs
     exact (Finset.prod_ne_zero_iff.mpr (fun j hj => neg_ne_zero.mpr
-      ((ZMod.natCast_zmod_eq_zero_iff_dvd _ _).not.mpr (hpnot j (Finset.mem_erase.mp hj).1)))) hzs
+      ((CharP.cast_eq_zero_iff (ZMod p) p j.val).not.mpr (hpnot j (Finset.mem_erase.mp hj).1)))) hzs
   · intro i _ hi
     rw [hcast, Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨Ne.symm hi, Finset.mem_univ ip⟩)
       (by rw [hpzero, neg_zero]), zero_mul]

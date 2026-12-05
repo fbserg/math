@@ -47,7 +47,7 @@ theorem exists_coords_ne_zero_mod {a N p : ℕ} (ha : 2 ≤ a) (hp : p.Prime)
         rw [h, mul_zero] at hk
         omega
       by_cases hk1 : k = 1
-      · exact Or.inl (Subtype.ext (by simpa [hk1] using hk.symm))
+      · exact Or.inl (Subtype.ext (by simpa only [hk1, Nat.mul_one] using hk.symm))
       · have h : 2 * j.val ≤ m := by
           rw [hk, mul_comm 2]
           exact Nat.mul_le_mul_left _ (by omega)
@@ -95,7 +95,7 @@ theorem modular_kernel_iff {a N p : ℕ} (ha : 2 ≤ a) (hp : p.Prime)
   letI : Fact p.Prime := ⟨hp⟩
   rw [kernel_equations (by omega)]
   obtain ⟨k, hk, hck⟩ := exists_coords_ne_zero_mod ha hp hex
-  have hcast (i : Index a N) := ZMod.natCast_zmod_eq_zero_iff_dvd i.val p
+  have hcast (i : Index a N) := CharP.cast_eq_zero_iff (ZMod p) p i.val
   constructor
   · intro h
     have hs : ∑ i, x i = 0 := by

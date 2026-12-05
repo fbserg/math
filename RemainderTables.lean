@@ -1,4 +1,5 @@
 import RemainderTables.Modular
+import Mathlib.Algebra.Order.Interval.Finset.SuccPred
 import Mathlib.Algebra.BigOperators.Intervals
 import RemainderTables.Matrix
 import RemainderTables.Nonzero
@@ -61,7 +62,7 @@ private theorem signed_product {a N : ℕ} (ha : 0 < a) (h : a ≤ N) :
   have hp := Finset.prod_Ico_consecutive (fun k => k) (show 1 ≤ a by omega) (show a ≤ N + 1 by omega)
   have ha' := Finset.prod_Ico_id_eq_factorial (a - 1)
   rw [show a - 1 + 1 = a by omega] at ha'
-  rw [ha', Finset.prod_Ico_id_eq_factorial, Nat.Ico_succ_right] at hp
+  rw [ha', Finset.prod_Ico_id_eq_factorial, Finset.Ico_add_one_right_eq_Icc] at hp
   rw [mul_comm] at hp
   simpa using congrArg (Nat.castRingHom ℚ) hp
 

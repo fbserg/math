@@ -30,8 +30,7 @@ noncomputable def sumZeroSupportedEquiv (P : Finset ι) {q : ι} (hq : q ∈ P) 
         rw [← sum_attach]
         apply sum_congr rfl
         intro i _
-        dsimp [extend]
-        rw [dif_pos i.property]
+        exact dif_pos i.property
   let extendZero (f : ↥(P.erase q) → K) (i : ι) : K :=
     if i = q then -∑ j : ↥(P.erase q), f j else extend f i
   refine
