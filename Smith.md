@@ -4,7 +4,7 @@ Let $N\ge4$ and $R_N=(i\bmod j)_{2\le i,j\le N}$. Its Smith factors are the posi
 
 [Worked example for labels 2 through 6](README.md#a-shortcut-to-the-smith-normal-form)
 
-## Theorem
+## Serg’s remainder-table rule
 
 Begin with the diagonal matrix with entries $2,3,\ldots,N$. Replace each odd prime entry and the entry $4$ by $1$. Let the resulting diagonal matrix have Smith factors $b_1\mid\cdots\mid b_{N-1}$. Then the Smith factors of $R_N$ are
 

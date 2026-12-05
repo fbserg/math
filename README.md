@@ -19,7 +19,7 @@ Column 3 minus column 6 now gives a column of zeros. Our theorem says **every** 
 
 ## A shortcut to the Smith normal form
 
-Reversible integer row and column operations can turn the remainder table into a diagonal matrix. When each positive diagonal entry divides the next, those entries are the **Smith factors**. They let you solve one equation per coordinate. The theorem gives a shortcut for tables with labels $2,\ldots,N$ whenever $N\ge4$. [Theorem and proof](Smith.md)
+Reversible integer row and column operations can turn the remainder table into a diagonal matrix. When each positive diagonal entry divides the next, those entries are the **Smith factors**. They let you solve one equation per coordinate. For tables with labels $2,\ldots,N$ and $N\ge4$, we call the following shortcut **Serg’s remainder-table rule**. [Theorem and proof](Smith.md)
 
 <picture>
   <source media="(max-width: 600px)" srcset="figures/smith-factors-mobile.png">
