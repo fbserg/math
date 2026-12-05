@@ -28,6 +28,12 @@
 \begin{abstract}
 For the square matrix with entries $i\bmod j$ and labels $2,\ldots,N$, we determine the Smith normal form by modifying a diagonal matrix. Replace each odd prime label and the label $4$ by $1$. All but the largest invariant factor of this diagonal matrix agree with those of the remainder table. An explicit determinant formula gives the remaining factor. For consecutive labels $a,\ldots,N$, we prove nonsingularity when $2\le a<N$ and describe the column relations modulo a prime whenever a multiple of the prime lies in $(a,N]$.
 \end{abstract}
+\begin{center}
+\includegraphics[width=.70\linewidth]{../figures/remainder-spirals.png}
+\end{center}
+\noindent\textbf{Remainder spirals.} Each bright point is a zero entry of the table with labels $2,\ldots,257$. Radius is proportional to the row $i$. The angle advances $5\cdot 360^\circ/256$ per column $j$. For a fixed quotient $k\ge1$ and remainder $r$, the cells $i=kj+r$ sample an Archimedean spiral. The fine strands follow $1\le r\le24$ beside the bright $r=0$ edge.
+
+\newpage
 \section{The invariant factors}
 Write $R_{a,N}=(i\bmod j)_{a\le i,j\le N}$, with remainders in $\{0,\ldots,j-1\}$. The Smith factors of a nonsingular integer matrix are the positive diagonal entries $s_1\mid\cdots\mid s_m$ obtained by unimodular row and column operations. They determine its cokernel and the number of solutions of $R_{a,N}x=0$ modulo any positive integer.
 \begin{theorem}[Serg's remainder-table rule]\label{smith}

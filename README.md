@@ -2,6 +2,14 @@
 
 **[Read the paper (PDF)](paper/remainder-tables.pdf)** · [LaTeX source](paper/remainder-tables.tex)
 
+![A luminous spiral of gold, turquoise and violet ribbons. Bright dots along their edges mark exact divisions in the remainder table.](figures/remainder-spirals.png)
+
+Each row of the table sits on a ring. The row number sets the radius, and each column gets an angle. Follow the bright dots on the turquoise track through $(6,3)$, $(8,4)$ and $(10,5)$. In each cell the row is twice the column, so the remainder is zero. Each step turns through the same angle and moves the same distance out. That draws a spiral.
+
+The portrait uses labels 2 through 257. Each ribbon follows one quotient. Its bright edge has remainder zero, and the finer strands run through cells with remainders 1 through 24. Winding the column labels around the circle a different number of times changes the picture while preserving every entry. [Compare one, five and thirteen turns, from left to right](figures/spiral-windings.webp) · [Render the artwork](figures/spiral.py)
+
+## Reading the table
+
 Pick a row and a column. Divide the row label by the column label and write down the remainder. At row 5, column 3, the entry is 2 because $5=1\cdot3+2$. That one operation builds the whole table.
 
 ## What two matching columns tell you
@@ -64,7 +72,7 @@ The 4.36.0 check also exports the seven public determinant and modular results, 
 
 For the separate integer Smith form check, run `uv run --with python-flint==0.9.0 check_smith.py` with [uv](https://docs.astral.sh/uv/) installed.
 
-To rebuild the paper, run `pdflatex remainder-tables.tex` twice in the `paper/` directory. To regenerate the figures from the integer table, run `uv run figures/draw.py` from the repository root.
+To rebuild the paper, run `pdflatex remainder-tables.tex` twice in the `paper/` directory. From the repository root, `uv run figures/draw.py` renders the diagrams and `uv run figures/spiral.py` renders the spiral portrait and its three windings.
 
 ## Interval determinant
 
