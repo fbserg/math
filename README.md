@@ -2,6 +2,8 @@
 
 **[Read the paper (PDF)](paper/remainder-tables.pdf)** · [LaTeX source](paper/remainder-tables.tex)
 
+Start with any consecutive labels $a,\ldots,N$, with $2\le a<N$, and fill the square table with remainders. We prove that dividing a few diagonal labels by selected prime powers gives every Smith factor except the last. The determinant gives the last one. [The interval rule](Smith.md#the-rule-for-every-interval)
+
 ![A luminous spiral of gold, turquoise and violet ribbons. Bright dots along their edges mark exact divisions in the remainder table.](figures/remainder-spirals.png)
 
 Each row of the table sits on a ring. The row number sets the radius, and each column gets an angle. Follow the bright dots on the turquoise track through $(6,3)$, $(8,4)$ and $(10,5)$. In each cell the row is twice the column, so the remainder is zero. Each step turns through the same angle and moves the same distance out. That draws a spiral.
@@ -59,7 +61,7 @@ At **18** the reverse happens. The Smith rule keeps 18. Column 18 agrees with co
 | --- | --- |
 | Exact determinant for every interval, rational invertibility, prime nondivisibility | [Lean theorems](RemainderTables.lean) |
 | Prime-modulus column relations and kernel size when a multiple lies in $(a,N]$ | [Lean theorems](RemainderTables/Modular.lean) |
-| Full integer Smith normal form for labels $2,\ldots,N$ | [Written proof](Smith.md) and [direct integer Smith reductions](check_smith.py) for every $4\le N\le70$ |
+| Full integer Smith normal form for every interval $2\le a<N$ | [Written proof](paper/remainder-tables.pdf) and [direct integer Smith reductions](check_smith.py) on all 2,346 intervals with $2\le a<N\le70$ |
 
 The same proof sources build with Lean **4.19.0** and **4.36.0**. Each uses its matching mathlib release and a separate Lake build directory. The default toolchain is 4.19.0. With [Elan](https://github.com/leanprover/elan) installed, run:
 

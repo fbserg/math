@@ -40,6 +40,14 @@ For $M$, two column labels absent from the row set give equal columns and determ
 
 In each case write the primary group as $C\oplus B$, with $C$ the indicated cyclic summand, and the projected vector as $(u,v)$. Since $u$ generates $C$ and the order of $v$ divides $|C|$, there is a homomorphism $f:C\to B$ with $f(u)=v$. The automorphism $(x,y)\mapsto(x,y-f(x))$ carries $(u,v)$ to $(u,0)$. Taking the quotient therefore deletes exactly $C$. Doing this at every prime gives precisely the group presented by the modified diagonal. Its first $m-1$ Smith factors are those of $R_N$, and the product of all $m$ factors is $|\det R_N|$. This proves the theorem.
 
+## The rule for every interval
+
+Take any $2\le a<N$. For each prime $p$ dividing a label strictly above $a$, choose the largest power $h=p^t$ such that $p^{t-1}\le a$ and some multiple of $h$ lies in $(a,N]$. Divide the entry at the first such multiple by $h$. Always use the original labels to select entries. Keep all but the last Smith factor of the modified diagonal and recover the last from the absolute determinant as before. [Theorem 3 and proof, pp. 5–6](paper/remainder-tables.pdf)
+
+For labels 6 through 16, the first power of 2 above 6 is 8. Divide label 8 by 8 and keep label 16. The first power of 5 above 6 is 25, outside the interval, so use 5 and divide label 10 by 5. The modified diagonal is $(6,1,1,1,2,1,12,1,14,15,16)$. The remainder table has six unit factors followed by $2,2,6,12,179684400$.
+
+When $N\ge a^2$, the rule takes a simpler form. For each prime $p\le N$, replace the smallest power $p^t>a$ by 1. Indeed, for $p\le a$ that power is at most $pa\le N$. For larger primes the power is $p$ itself. For labels 6 through 36, replace 8, 9, 25 and the primes from 7 through 31. For $a=2$, this gives the original odd-primes-and-4 rule.
+
 ## Verification and prior work
 
 The Smith theorem above has a written proof. The [Lean modular theorem](RemainderTables/Modular.lean) proves that, whenever a multiple of $p$ occurs strictly above $a$ in $[a,N]$, all column relations modulo $p$ are supported on the multiples of $p$ and their coefficients sum to zero. In particular for $a=2$, $N\ge4$, and $p\le N$, the nullity is $\lfloor N/p\rfloor-1$. The accompanying [exact check](check_smith.py) compares the Smith rule and the Möbius formula with direct integer Smith reduction.

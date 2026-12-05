@@ -26,7 +26,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For the square matrix with entries $i\bmod j$ and labels $2,\ldots,N$, we determine the Smith normal form by modifying a diagonal matrix. Replace each odd prime label and the label $4$ by $1$. All but the largest invariant factor of this diagonal matrix agree with those of the remainder table. An explicit determinant formula gives the remaining factor. For consecutive labels $a,\ldots,N$, we prove nonsingularity when $2\le a<N$ and describe the column relations modulo a prime whenever a multiple of the prime lies in $(a,N]$.
+We determine the Smith normal form of the integer matrix $(i\bmod j)_{a\le i,j\le N}$ for every $2\le a<N$. A rule on the column labels gives all but the largest invariant factor. When $N\ge a^2$, replace by $1$ the smallest power $p^t>a$ of each prime $p\le N$. The resulting diagonal has the required factors, and a determinant formula gives the last one. For $a=2$, the replacements are exactly $4$ and the odd primes. We also describe the column relations modulo a prime whenever a multiple of that prime lies in $(a,N]$.
 \end{abstract}
 \begin{center}
 \includegraphics[width=.70\linewidth]{../figures/remainder-spirals.png}
@@ -43,7 +43,7 @@ Let $N\ge4$ and $m=N-1$. In $\diag(2,\ldots,N)$, replace the label $4$ and each 
  \frac{|\det R_{2,N}|}{b_1\cdots b_{m-1}}.
 \]
 \end{theorem}
-Section~\ref{example} illustrates the rule on five labels. At $N=12$ the modified diagonal has six unit factors followed by $2,2,6,12,360$. For the remainder table the last factor becomes $111600$. Each diagonal equation $s_kx_k=0\pmod q$ has $\gcd(s_k,q)$ solutions, so the table has exactly $2\cdot2\cdot6\cdot12\cdot12=3456$ kernel vectors modulo $12$.
+Section~\ref{example} illustrates the rule on five labels. Theorem~\ref{intervalsmith} extends it to every interval $2\le a<N$. At $N=12$ the modified diagonal has six unit factors followed by $2,2,6,12,360$. For the remainder table the last factor becomes $111600$. Each diagonal equation $s_kx_k=0\pmod q$ has $\gcd(s_k,q)$ solutions, so the table has exactly $2\cdot2\cdot6\cdot12\cdot12=3456$ kernel vectors modulo $12$.
 
 Cloître's characteristic-polynomial table \cite{oeis} records $-\det R_{2,N}$ as the linear coefficient of $\det(R_{1,N}-xI)$, since its first column before subtracting $xI$ is zero. Bordellès and Cloître computed the inverse of a matrix of remainder differences \cite[Cor.~2.5]{bc}. Their formula also yields the interval determinant below. Thompson describes the possible changes in invariant factors under rank-one perturbations \cite{thompson}. Here the coefficients of a specific perturbation determine the individual factors.
 
@@ -95,27 +95,48 @@ In particular the determinant needed in Theorem~\ref{smith} is
 \[
  \det R_{2,N}=(-1)^{N-1}N!\left(H(N)-\tfrac12 H(N/2)\right).
 \]
-At $N=5$ the bracket is $-17/60$, giving determinant $-34$.
+At $N=5$ the bracket is $-17/60$, giving determinant $-34$. For $a=2$, divisor inversion also gives $c_j=-\mu(j)+\mathbf{1}_{2\mid j}\mu(j/2)$ for $j\ge2$, with the second term taken as zero for odd $j$. Its divisor sum over labels $j\ge2$ at $i\ge2$ is $1+\mathbf{1}_{i=2}$, as required.
 
 \newpage
-\section{Proof of the Smith form}
-By \eqref{factor}, $R_{2,N}$ has the same Smith factors as $M=D-c\one^T$. The divisor equations give
-\begin{equation}\label{coeff}
- c_j=-\mu(j)+\one_{2\mid j}\mu(j/2)\qquad(2\le j\le N),
-\end{equation}
-where the second term is zero at odd $j$. Indeed, the divisor sum over $j\ge2$ of the right side at $i\ge2$ is $1+\one_{i=2}$, as required.
+\section{The rule for every interval}
+\begin{theorem}\label{intervalsmith}
+Let $2\le a<N$. Start with the diagonal of labels $a,\ldots,N$. For each prime $p$ with a multiple in $(a,N]$, take the largest power $h=p^t$ such that $p^{t-1}\le a$ and $(a,N]$ contains a multiple of $h$. Divide the diagonal entry at the first such multiple by $h$. All choices use the original labels.
+
+If the resulting diagonal has Smith factors $b_1\mid\cdots\mid b_m$, where $m=N-a+1$, then the Smith factors of $R_{a,N}$ are
+\[
+ b_1,\ldots,b_{m-1},\qquad |\det R_{a,N}|/(b_1\cdots b_{m-1}).
+\]
+\end{theorem}
+For $N\ge a^2$ the recipe simplifies. For $p\le a$, the first power $h$ of $p$ strictly above $a$ satisfies $h\le pa\le a^2$. Its first multiple above $a$ is $h$ itself. For $a<p\le N$, take $h=p$. Thus each chosen label becomes $1$. Setting $a=2$ gives Theorem~\ref{smith}. On $[6,36]$ the replacements are $8,9,25$ and every prime from $7$ through $31$.
+
+On $[6,16]$, the eligible power of $2$ is $8$. The rule replaces $8$ by $1$ and keeps $16$. For $p=5$ the power $25$ is out of range, so divide $10$ by $5$. In label order the adjusted diagonal is
+\[
+ (6,1,1,1,2,1,12,1,14,15,16).
+\]
+The remainder table has six unit factors followed by $2,2,6,12,179684400$.
+
+By \eqref{factor}, $R_{a,N}$ has the same Smith factors as $M=D-c\one^T$. We first reduce its proper minors to those of a rectangular matrix.
 \begin{lemma}\label{minors}
 For $1\le k<m$, the $k$-minors of $D-c\one^T$ and of the rectangular matrix $[D\mid c]$ generate the same ideal of $\Z$.
 \end{lemma}
 \begin{proof}
 Write $d_S=\prod_{j\in S}j$. The minors of the rectangular matrix generate the ideal spanned by $d_T$ for $|T|=k$, and $c_r d_S$ for $|S|=k-1$, $r\notin S$. For the square matrix, if two column labels are absent from the row set, the two columns coincide on that set. If exactly one label is absent, subtract its column from all the other columns of the minor. Expansion gives $\pm c_r d_S$, with $S$ the common labels and $r$ the remaining row. Every such generator occurs because $k<m$ leaves an extra column outside $S\cup\{r\}$. Finally the principal minor on $T$ equals $d_T-\sum_{r\in T}c_r d_{T\setminus\{r\}}$ by multilinearity. These identities prove both inclusions.
 \end{proof}
-\begin{proof}[Proof of Theorem~\ref{smith}]
-The gcd of the $k$-minors is the product of the first $k$ Smith factors. Lemma~\ref{minors} therefore reduces the first $m-1$ factors to those of $[D\mid c]$. Its cokernel is $G/\langle c\rangle$ with $G=\bigoplus_{j=2}^N\Z/j\Z$. Passing to the $p$-primary part gives the quotient of $G_p$ by the projection of $c$, since multiples of $c$ isolate each primary component by the Chinese remainder theorem.
+\newpage
+\begin{proof}[Proof of Theorem~\ref{intervalsmith}]
+The gcd of the $k$-minors is the product of the first $k$ Smith factors. By Lemma~\ref{minors}, $M$ and $[D\mid c]$ agree in their first $m-1$ factors. The rectangular matrix presents $G/\langle c\rangle$, where $G=\bigoplus_{j=a}^N\Z/j\Z$. On the $p$-primary part $G_p$ we quotient by the projection of $c$. The Chinese remainder theorem isolates each such projection by taking multiples of $c$.
 
-For odd $p\le N$, \eqref{coeff} gives $c_p=1$ and $c_j=0$ if $p^2\mid j$. Thus the projection of $c$ to $G_p$ has order $p$ and projects to a generator at label $p$. For $p=2$, one has $c_4=-1$ and $c_j=0$ if $8\mid j$. The projected vector has order $4$ and projects to a generator at label $4$.
+Fix $p$. The coordinate $c_a=a$ represents zero in $\Z/a\Z$. If $(a,N]$ contains no multiple of $p$, the projection is zero. Otherwise take $h=p^t$ as in the theorem and let $u$ be its first multiple above $a$. We show that the projection has order $h$ and generates the summand of order $h$ at label $u$ under projection onto that coordinate.
 
-In either case write $G_p=C\oplus B$, with $C$ the indicated cyclic summand, and write the projected vector as $(u,v)$. Since $u$ generates $C$ and the order of $v$ divides $|C|$, there is a homomorphism $h:C\to B$ with $h(u)=v$. The automorphism $(x,y)\mapsto(x,y-h(x))$ takes $(u,v)$ to $(u,0)$. The quotient thus removes precisely $C$. Combining the primary parts gives the group presented by the modified diagonal in Theorem~\ref{smith}. This determines the first $m-1$ factors of $R_{2,N}$. Their product times the last factor equals $|\det R_{2,N}|$, which is nonzero by Theorem~\ref{detthm}.
+Extend $c_j$ by zero below $a$. Its divisor sum $f(i)=\sum_{j\mid i}c_j$ equals $1$ for $a<i\le N$. If $p^{e-1}>a$ and $p\nmid s$, then for $p^es\le N$ we have
+\[
+ \sum_{v\mid s}c_{p^ev}=f(p^es)-f(p^{e-1}s)=0.
+\]
+Inversion over the divisors of $s$ gives $c_{p^es}=0$. Whenever $j\in(a,N]$ has $v_p(j)=e>t$, maximality of $h$ forces $p^{e-1}>a$, so $c_j=0$. All other coordinates of the projection have order at most $h$.
+
+Every proper divisor of $u$ is at most $a$. Indeed, if $h\le a$ then $u\le a+h\le2a$. If $h>a$, then $u=h$ and its largest proper divisor is $h/p\le a$. Thus $c_u=1$ unless $a\mid u$, in which case $c_u=1-a$. In this last case $p\mid a$: for $h\le a$ one must have $u=2a$ and $h=a$, and for $h>a$ the integer $a\ge2$ divides a power of $p$. Hence $c_u$ is a unit modulo $p$. The vanishing just proved forces $v_p(u)=t$.
+
+Write $G_p=C\oplus B$, with $C$ the cyclic summand at $u$. The projection of $c$ is $(z,v)$ where $z$ generates $C$ and $hv=0$. The map $z\mapsto v$ extends to a homomorphism $g:C\to B$. The automorphism $(x,y)\mapsto(x,y-g(x))$ sends $(z,v)$ to $(z,0)$. Quotienting therefore removes $C$, exactly the effect of dividing label $u$ by $h$. Combining primes gives the modified diagonal. Theorem~\ref{detthm} supplies the nonzero determinant and hence the final factor.
 \end{proof}
 
 \section{Column relations modulo a prime}
@@ -135,7 +156,7 @@ The equation at $t$ now forces $s=0$, so $x_j=0$ wherever $p\nmid j$. Every sum-
 \refstepcounter{figure}\label{lines}
 \noindent\textbf{Figure \thefigure.} Theorem~\ref{smith} replaces $17$ by $1$ and keeps $18$. Modulo $3$, the count stays at $81$ when column $17$ enters. Column $18$ joins the five earlier multiples of $3$, so Theorem~\ref{kernel} gives $3^5=243$ zero combinations.
 
-\paragraph{Verification.} The accompanying \href{https://github.com/fbserg/math}{repository} contains Lean proofs of the determinant and nonvanishing results of Theorem~\ref{detthm}, and the kernel description and count $p^{|P|-1}$ of Theorem~\ref{kernel}. The same sources compile with Lean 4.19.0 and 4.36.0. Nanoda independently checks the exported determinant and modular theorems from 4.36.0. For Theorem~\ref{smith} we give the written proof above. Direct integer Smith reduction with FLINT agrees with its prediction for all $4\le N\le70$. The repository includes the exact check and commands to reproduce it.
+\paragraph{Verification.} The accompanying \href{https://github.com/fbserg/math}{repository} contains Lean proofs of the determinant and nonvanishing results of Theorem~\ref{detthm}, and the kernel description and count $p^{|P|-1}$ of Theorem~\ref{kernel}. The same sources compile with Lean 4.19.0 and 4.36.0. Nanoda independently checks the exported determinant and modular theorems from 4.36.0. The Smith results in Theorems~\ref{smith} and~\ref{intervalsmith} have written proofs. Direct integer Smith reduction with FLINT agrees with the interval rule on all $2346$ intervals $2\le a<N\le70$. The repository includes the exact check and commands to reproduce it.
 
 \begin{thebibliography}{9}
 \bibitem{bc} O. Bordellès and B. Cloitre, A matrix inequality for Möbius functions, \emph{J. Inequal. Pure Appl. Math.} \textbf{10} (2009), no.~3, article 62.
