@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\textwidth}{6.1in}
+\setlength{\emergencystretch}{1em}
+\setlength{\oddsidemargin}{0.2in}
+\setlength{\textheight}{8.85in}
+\setlength{\topmargin}{-0.55in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\diag}{diag}
+\title{The Smith normal form of consecutive remainder tables}
+\author{\href{https://github.com/fbserg/math}{\texttt{fbserg/math}}}
+\date{December 5, 2026}
+\hypersetup{pdftitle={The Smith normal form of consecutive remainder tables},pdfauthor={fbserg/math}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the square matrix with entries $i\bmod j$ and labels $2,\ldots,N$, we determine the Smith normal form by modifying a diagonal matrix. Replace each odd prime label and the label $4$ by $1$. All but the largest invariant factor of this diagonal matrix agree with those of the remainder table. An explicit determinant formula gives the remaining factor. For consecutive labels $a,\ldots,N$, we prove nonsingularity when $2\le a<N$ and describe the column relations modulo a prime whenever a multiple of the prime lies in $(a,N]$.
+\end{abstract}
+\section{The invariant factors}
+Write $R_{a,N}=(i\bmod j)_{a\le i,j\le N}$, with remainders in $\{0,\ldots,j-1\}$. The Smith factors of a nonsingular integer matrix are the positive diagonal entries $s_1\mid\cdots\mid s_m$ obtained by unimodular row and column operations. They determine its cokernel and the number of solutions of $R_{a,N}x=0$ modulo any positive integer.
+\begin{theorem}\label{smith}
+Let $N\ge4$ and $m=N-1$. In $\diag(2,\ldots,N)$, replace the label $4$ and each odd prime label by $1$. If the resulting diagonal matrix has Smith factors $b_1\mid\cdots\mid b_m$, the Smith factors of $R_{2,N}$ are
+\[
+ b_1,\ldots,b_{m-1},\qquad
+ \frac{|\det R_{2,N}|}{b_1\cdots b_{m-1}}.
+\]
+\end{theorem}
+For example, at $N=12$ the modified diagonal has six unit factors followed by $2,2,6,12,360$. For the remainder table the last factor becomes $111600$. Each diagonal equation $s_kx_k=0\pmod q$ has $\gcd(s_k,q)$ solutions, so the table has exactly $2\cdot2\cdot6\cdot12\cdot12=3456$ kernel vectors modulo $12$.
+
+Cloître's characteristic-polynomial table \cite{oeis} records $-\det R_{2,N}$ as the linear coefficient of $\det(R_{1,N}-xI)$, since its first column before subtracting $xI$ is zero. Bordellès and Cloître computed the inverse of a matrix of remainder differences \cite[Cor.~2.5]{bc}. Their formula also yields the interval determinant below. Thompson describes the possible changes in invariant factors under rank-one perturbations \cite{thompson}. Here the coefficients of a specific perturbation determine the individual factors.
+
+\newpage
+\section{Floor coordinates and the determinant}
+Let $I=\{a,\ldots,N\}$, $F_{ij}=\lfloor i/j\rfloor$, $D=\diag(j:j\in I)$ and $r_i=i$. The matrix $F$ is unit lower triangular, so $Fc=r$ has a unique integral solution $c$. Writing $\one$ for the all-ones column gives
+\begin{equation}\label{factor}
+ R_{a,N}=r\one^T-FD=F(c\one^T-D).
+\end{equation}
+The first row gives $c_a=a$. For $i>a$, subtracting the row equation at $i-1$ from the one at $i$ gives $\sum_{j\in I,\ j\mid i}c_j=1$. The rank-one determinant identity in \eqref{factor} yields
+\begin{equation}\label{det}
+ \det R_{a,N}=\left(\prod_{j=a}^N(-j)\right)
+                 \left(1-\sum_{j=a}^N c_j/j\right).
+\end{equation}
+\begin{theorem}\label{detthm}
+Let $H(x)=\sum_{1\le k\le x}\mu(k)/k$, where $\mu$ is the Möbius function. For $2\le a\le N$ the bracket in \eqref{det} equals
+\[
+ \sum_{d=1}^{a-1}\frac{H(N/d)}{d}-\frac{a-1}{a}H(N/a).
+\]
+If $a<N$, the determinant is nonzero. Every prime $p$ satisfying $a<p\le N<2p$ is coprime to the determinant.
+\end{theorem}
+\begin{proof}
+Set $c_j=0$ below $a$, and let $f(j)=\one_{j=1}-c_j$ for $1\le j\le N$. Its divisor sum $g(i)=\sum_{j\mid i}f(j)$ is $1$ below $a$, $1-a$ at $a$, and $0$ above $a$. Möbius inversion and summation in the order $j=dk$ give
+\[
+ 1-\sum_{j=a}^N c_j/j
+ =\sum_{j=1}^N f(j)/j
+ =\sum_{d=1}^N \frac{g(d)}d\sum_{k\le N/d}\frac{\mu(k)}k.
+\]
+This proves the formula. For any prime as stated, $c_p=1$ by the divisor equation at $p$. After multiplication by the product in \eqref{det}, only the term $-c_p/p$ survives modulo $p$. When $N\ge2a$, Bertrand's postulate supplies such a prime. When $a<N<2a$, no label has a proper divisor in $I$, so $c_j=1$ for $j>a$. The bracket is then $-\sum_{j=a+1}^N 1/j<0$.
+\end{proof}
+In particular the determinant needed in Theorem~\ref{smith} is
+\[
+ \det R_{2,N}=(-1)^{N-1}N!\left(H(N)-\tfrac12 H(N/2)\right).
+\]
+At $N=5$ the bracket is $-17/60$, giving determinant $-34$.
+
+\newpage
+\section{Proof of the Smith form}
+By \eqref{factor}, $R_{2,N}$ has the same Smith factors as $M=D-c\one^T$. The divisor equations give
+\begin{equation}\label{coeff}
+ c_j=-\mu(j)+\one_{2\mid j}\mu(j/2)\qquad(2\le j\le N),
+\end{equation}
+where the second term is zero at odd $j$. Indeed, the divisor sum over $j\ge2$ of the right side at $i\ge2$ is $1+\one_{i=2}$, as required.
+\begin{lemma}\label{minors}
+For $1\le k<m$, the $k$-minors of $D-c\one^T$ and of the rectangular matrix $[D\mid c]$ generate the same ideal of $\Z$.
+\end{lemma}
+\begin{proof}
+Write $d_S=\prod_{j\in S}j$. The minors of the rectangular matrix generate the ideal spanned by $d_T$ for $|T|=k$, and $c_r d_S$ for $|S|=k-1$, $r\notin S$. For the square matrix, if two column labels are absent from the row set, the two columns coincide on that set. If exactly one label is absent, subtract its column from all the other columns of the minor. Expansion gives $\pm c_r d_S$, with $S$ the common labels and $r$ the remaining row. Every such generator occurs because $k<m$ leaves an extra column outside $S\cup\{r\}$. Finally the principal minor on $T$ equals $d_T-\sum_{r\in T}c_r d_{T\setminus\{r\}}$ by multilinearity. These identities prove both inclusions.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{smith}]
+The gcd of the $k$-minors is the product of the first $k$ Smith factors. Lemma~\ref{minors} therefore reduces the first $m-1$ factors to those of $[D\mid c]$. Its cokernel is $G/\langle c\rangle$ with $G=\bigoplus_{j=2}^N\Z/j\Z$. Passing to the $p$-primary part gives the quotient of $G_p$ by the projection of $c$, since multiples of $c$ isolate each primary component by the Chinese remainder theorem.
+
+For odd $p\le N$, \eqref{coeff} gives $c_p=1$ and $c_j=0$ if $p^2\mid j$. Thus the projection of $c$ to $G_p$ has order $p$ and projects to a generator at label $p$. For $p=2$, one has $c_4=-1$ and $c_j=0$ if $8\mid j$. The projected vector has order $4$ and projects to a generator at label $4$.
+
+In either case write $G_p=C\oplus B$, with $C$ the indicated cyclic summand, and write the projected vector as $(u,v)$. Since $u$ generates $C$ and the order of $v$ divides $|C|$, there is a homomorphism $h:C\to B$ with $h(u)=v$. The automorphism $(x,y)\mapsto(x,y-h(x))$ takes $(u,v)$ to $(u,0)$. The quotient thus removes precisely $C$. Combining the primary parts gives the group presented by the modified diagonal in Theorem~\ref{smith}. This determines the first $m-1$ factors of $R_{2,N}$. Their product times the last factor equals $|\det R_{2,N}|$, which is nonzero by Theorem~\ref{detthm}.
+\end{proof}
+
+\newpage
+\section{Column relations modulo a prime}
+If $p\mid j$, column $j$ reduces to the vector $(i\bmod p)_{i\in I}$ modulo $p$. The following theorem identifies when the equalities between these columns account for every relation.
+\begin{theorem}\label{kernel}
+Let $2\le a<N$ and let $p$ be a prime with a multiple in $(a,N]$. Put $P=\{j\in I:p\mid j\}$. Over $\mathbb F_p$, the kernel of $R_{a,N}$ consists exactly of the vectors supported on $P$ whose coordinates sum to zero. Its dimension is $|P|-1$.
+\end{theorem}
+\begin{proof}
+Write $s=\sum_{j\in I}x_j$. By \eqref{factor} the kernel equations are $jx_j=c_js$ in $\mathbb F_p$ for all $j\in I$. Let $t$ be the least multiple of $p$ strictly above $a$, so $t\le N$. We claim $c_t=1\pmod p$. If $p>a$, then $t=p$ and the divisor equation at $p$ gives the claim. If $p\le a$, then $a<t\le a+p\le2a$. A proper divisor of $t$ in $I$ can occur only at $t=2a$, in which case it is $a$ and $p=a$. Its coefficient $c_a=a$ vanishes modulo $p$. Again the divisor equation gives the claim.
+
+The equation at $t$ now forces $s=0$, so $x_j=0$ wherever $p\nmid j$. Every sum-zero vector supported on $P$ satisfies the equations. Its coordinates on all but one label in $P$ can be chosen freely.
+\end{proof}
+\paragraph{Verification.} The accompanying \href{https://github.com/fbserg/math}{repository} contains Lean 4.19 proofs of the determinant and nonvanishing results of Theorem~\ref{detthm}, and the kernel description and count $p^{|P|-1}$ of Theorem~\ref{kernel}. For Theorem~\ref{smith} we give the written proof above. Direct integer Smith reduction with FLINT agrees with its prediction for all $4\le N\le70$. The repository includes the exact check and commands to reproduce it.
+
+\begin{thebibliography}{9}
+\bibitem{bc} O. Bordellès and B. Cloitre, A matrix inequality for Möbius functions, \emph{J. Inequal. Pure Appl. Math.} \textbf{10} (2009), no.~3, article 62.
+\bibitem{oeis} B. Cloître, Array of coefficients of characteristic polynomials of the remainder matrix, \emph{The On-Line Encyclopedia of Integer Sequences}, \href{https://oeis.org/A078924}{A078924} (2002).
+\bibitem{thompson} R. C. Thompson, Invariant factors under rank one perturbations, \emph{Canad. J. Math.} \textbf{32} (1980), 240--245. \href{https://doi.org/10.4153/CJM-1980-018-9}{doi:10.4153/CJM-1980-018-9}.
+\end{thebibliography}
+\end{document}

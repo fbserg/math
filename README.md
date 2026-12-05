@@ -1,4 +1,6 @@
-# Consecutive remainder tables
+# The Smith normal form of consecutive remainder tables
+
+**[Read the paper (PDF)](paper/remainder-tables.pdf)** · [LaTeX source](paper/remainder-tables.tex)
 
 For $N\ge4$, form the integer matrix with rows and columns labelled $2,\ldots,N$ and entry $i\bmod j$. Its Smith normal form follows a rule on the labels. Start with the diagonal $2,\ldots,N$, replace each odd prime and the entry $4$ by $1$, and take the Smith factors of that diagonal. The first $N-2$ factors carry over exactly to the remainder table. The absolute determinant fixes the last one. [Smith form theorem and proof](Smith.md)
 
@@ -19,6 +21,8 @@ lake exe cache get
 lake build
 uv run --with python-flint==0.9.0 check_smith.py
 ```
+
+To rebuild the paper, run `pdflatex remainder-tables.tex` twice in the `paper/` directory.
 
 ## Interval determinant
 
