@@ -2,6 +2,8 @@
 
 Let $N\ge4$ and $R_N=(i\bmod j)_{2\le i,j\le N}$. Its Smith factors are the positive integers $s_1\mid\cdots\mid s_{N-1}$ on its diagonal after invertible integer row and column operations. They determine which integer systems $R_N x=b$ have solutions up to a change of coordinates, and the number of solutions of $R_N x=0$ modulo every positive integer.
 
+[Worked example for labels 2 through 6](README.md#a-shortcut-to-the-smith-normal-form)
+
 ## Theorem
 
 Begin with the diagonal matrix with entries $2,3,\ldots,N$. Replace each odd prime entry and the entry $4$ by $1$. Let the resulting diagonal matrix have Smith factors $b_1\mid\cdots\mid b_{N-1}$. Then the Smith factors of $R_N$ are

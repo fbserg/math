@@ -1,11 +1,19 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{graphicx,xcolor,fancyhdr}
+\definecolor{inkteal}{HTML}{006960}
+\usepackage[colorlinks=true,allcolors=inkteal]{hyperref}
+\setlength{\headheight}{14pt}
 \setlength{\textwidth}{6.1in}
 \setlength{\emergencystretch}{1em}
 \setlength{\oddsidemargin}{0.2in}
 \setlength{\textheight}{8.85in}
 \setlength{\topmargin}{-0.55in}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Consecutive remainder tables}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\Z}{\mathbb Z}
@@ -29,9 +37,26 @@ Let $N\ge4$ and $m=N-1$. In $\diag(2,\ldots,N)$, replace the label $4$ and each 
  \frac{|\det R_{2,N}|}{b_1\cdots b_{m-1}}.
 \]
 \end{theorem}
-For example, at $N=12$ the modified diagonal has six unit factors followed by $2,2,6,12,360$. For the remainder table the last factor becomes $111600$. Each diagonal equation $s_kx_k=0\pmod q$ has $\gcd(s_k,q)$ solutions, so the table has exactly $2\cdot2\cdot6\cdot12\cdot12=3456$ kernel vectors modulo $12$.
+Section~\ref{example} illustrates the rule on five labels. At $N=12$ the modified diagonal has six unit factors followed by $2,2,6,12,360$. For the remainder table the last factor becomes $111600$. Each diagonal equation $s_kx_k=0\pmod q$ has $\gcd(s_k,q)$ solutions, so the table has exactly $2\cdot2\cdot6\cdot12\cdot12=3456$ kernel vectors modulo $12$.
 
 Cloître's characteristic-polynomial table \cite{oeis} records $-\det R_{2,N}$ as the linear coefficient of $\det(R_{1,N}-xI)$, since its first column before subtracting $xI$ is zero. Bordellès and Cloître computed the inverse of a matrix of remainder differences \cite[Cor.~2.5]{bc}. Their formula also yields the interval determinant below. Thompson describes the possible changes in invariant factors under rank-one perturbations \cite{thompson}. Here the coefficients of a specific perturbation determine the individual factors.
+
+\newpage
+\section{A five-column example}\label{example}
+At row $5$, column $3$, write $2$ because $5=1\cdot3+2$. Filling each cell in the same way gives the left table in Figure~\ref{columns}. On the right, each entry is itself reduced modulo $3$.
+\begin{center}
+\includegraphics[width=.96\linewidth]{../figures/columns.png}
+\end{center}
+\refstepcounter{figure}\label{columns}
+\noindent\textbf{Figure \thefigure.} Columns $3$ and $6$ agree modulo $3$. Subtracting them gives zero in every row. Theorem~\ref{kernel} shows that every relation is a multiple of this one. In column order $(2,3,4,5,6)$ the coefficient vectors are $(0,t,0,0,-t)$ for $t=0,1,2$.
+
+\medskip
+Theorem~\ref{smith} reaches the same count by changing coordinates. Replace labels $3,4,5$ by $1$. Here the resulting diagonal entries can be reordered so that each divides the next, as in the third row of Figure~\ref{factors}.
+\begin{center}
+\includegraphics[width=.96\linewidth]{../figures/smith-factors.png}
+\end{center}
+\refstepcounter{figure}\label{factors}
+\noindent\textbf{Figure \thefigure.} The first four Smith factors have product $2$. Since $\det R_{2,6}=-36$, the last factor is $36/2=18$. Modulo $3$, each of the first four diagonal equations forces its coordinate to zero, while $18x=0$ allows three choices. The table thus has three kernel vectors, just as in Figure~\ref{columns}.
 
 \newpage
 \section{Floor coordinates and the determinant}

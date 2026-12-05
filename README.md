@@ -2,9 +2,35 @@
 
 **[Read the paper (PDF)](paper/remainder-tables.pdf)** · [LaTeX source](paper/remainder-tables.tex)
 
-For $N\ge4$, form the integer matrix with rows and columns labelled $2,\ldots,N$ and entry $i\bmod j$. Its Smith normal form follows a rule on the labels. Start with the diagonal $2,\ldots,N$, replace each odd prime and the entry $4$ by $1$, and take the Smith factors of that diagonal. The first $N-2$ factors carry over exactly to the remainder table. The absolute determinant fixes the last one. [Smith form theorem and proof](Smith.md)
+Pick a row and a column. Divide the row label by the column label and write down the remainder. At row 5, column 3, the entry is 2 because $5=1\cdot3+2$. That one operation builds the whole table.
 
-For example, at $N=12$ the nontrivial factors are $2,2,6,12,111600$. This gives exactly $2\cdot2\cdot6\cdot12\cdot12=3456$ solutions of $R_{12}x=0$ modulo $12$.
+## What two matching columns tell you
+
+Can you subtract two columns and get a multiple of 3 in **every** row? Take the table with labels 2 through 6. To spot a pair, replace each entry by its remainder after division by 3. This is what “modulo 3” means.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="figures/columns-mobile.png">
+  <img src="figures/columns.png" alt="Two five-by-five tables labelled 2 through 6. In the original table, row 5 reads 1, 2, 1, 0, 5. After reduction modulo 3, columns 3 and 6 both read 2, 0, 1, 2, 0 from top to bottom.">
+</picture>
+
+Read columns 3 and 6 in the original table. They differ at row 5, where the entries are 2 and 5. Modulo 3, each becomes 2. The same agreement holds in every row because subtracting a multiple of 6 also subtracts a multiple of 3.
+
+Column 3 minus column 6 now gives a column of zeros. Our theorem says **every** combination of columns that gives zero modulo 3 in this example is a multiple of that one. The multiplier can be 0, 1, or 2, so there are exactly three solutions. [General modular theorem](RemainderTables/Modular.lean)
+
+## A shortcut to the Smith normal form
+
+Reversible integer row and column operations can turn the remainder table into a diagonal matrix. When each positive diagonal entry divides the next, those entries are the **Smith factors**. They let you solve one equation per coordinate. The theorem gives a shortcut for tables with labels $2,\ldots,N$ whenever $N\ge4$. [Theorem and proof](Smith.md)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="figures/smith-factors-mobile.png">
+  <img src="figures/smith-factors.png" alt="For labels 2, 3, 4, 5, 6, the modified diagonal is 2, 1, 1, 1, 6. Its Smith factors are 1, 1, 1, 2, 6. The remainder table has factors 1, 1, 1, 2, 18.">
+</picture>
+
+Start with the labels on a diagonal. Replace 4 and every odd prime by 1. For this small example, sorting gives the Smith factors of that diagonal because $1\mid 1\mid 1\mid 2\mid 6$. For larger tables, sorting alone can fail. The theorem says to keep all but the last **Smith factor**. Their product here is 2. The remainder table has determinant $-36$, so its last factor must be $36/2=18$.
+
+You can now recover the three solutions counted above without looking at the columns. Modulo 3, each of the diagonal equations with coefficient 1 or 2 forces its coordinate to zero. The last equation, $18x=0\pmod 3$, allows all three values. The change of coordinates preserves the number of solutions.
+
+At $N=12$ the nontrivial factors are $2,2,6,12,111600$. A factor $s$ allows $\gcd(s,q)$ choices modulo $q$, so this larger table has $2\cdot2\cdot6\cdot12\cdot12=3456$ solutions modulo 12.
 
 ## Proofs and verification
 
@@ -25,7 +51,7 @@ The 4.36.0 check also exports the seven public determinant and modular results, 
 
 For the separate integer Smith form check, run `uv run --with python-flint==0.9.0 check_smith.py` with [uv](https://docs.astral.sh/uv/) installed.
 
-To rebuild the paper, run `pdflatex remainder-tables.tex` twice in the `paper/` directory.
+To rebuild the paper, run `pdflatex remainder-tables.tex` twice in the `paper/` directory. To regenerate the figures from the integer table, run `uv run figures/draw.py` from the repository root.
 
 ## Interval determinant
 
@@ -67,3 +93,10 @@ Benoit Cloître tabulated the characteristic polynomials of the tables indexed f
 Bordellès and Cloître computed the inverse of a triangular matrix of remainder differences in 2009. Their Corollary 2.5 also yields the closed formula here. To see the link, restrict their $U_{N+1}$ to rows and columns $a,\ldots,N$. Write $T_{ij}=\mathbf 1_{i\le j}$ and $r_i=i$. Telescoping gives $R_{a,N}^{T}=\mathbf 1r^T-TU$. The inverse of a triangular matrix restricts to the inverse of a contiguous principal block. With $Q_i=H(N/i)/i$, their inverse identity gives $(U^{-1})_{i,N}=Q_i-Q_{i+1}$. Since $T^{-1}\mathbf 1=e_N$, the determinant bracket becomes $1-aQ_a-\sum_{i=a+1}^N Q_i$. The identity $\sum_{i=1}^N Q_i=1$ follows by grouping terms by the product of their indices and summing the Möbius function over divisors. This gives the displayed formula. [Bordellès and Cloître, Corollary 2.5](https://citeseerx.ist.psu.edu/document?doi=e1832cafcd057a1aeee0a1baf6e10dc25b86b753&repid=rep1&type=pdf#page=6)
 
 Searches of papers, OEIS, MathOverflow and Math Stack Exchange through December 5, 2026 found no earlier explicit statement of the all-interval nonvanishing or prime nondivisibility theorem. Priority remains unconfirmed.
+
+<details>
+<summary>How this started</summary>
+
+This started as a challenge to clown on a Claude Sonnet screenshot about “novel math.” The first request was “make a math discovery better than this.”
+
+</details>
